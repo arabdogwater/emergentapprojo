@@ -48,7 +48,7 @@ const SetupWizard = () => {
       <div className="text-center space-y-2">
         <h2 className="text-2xl font-bold">Welcome!</h2>
         <p className="text-muted-foreground">
-          Let's connect your Rojo project. This only takes a minute.
+          Connect your Rojo project. This only takes a minute.
         </p>
       </div>
 
