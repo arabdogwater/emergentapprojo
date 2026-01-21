@@ -226,7 +226,7 @@ const Dashboard = () => {
           <button
             data-testid="mobile-menu-btn"
             className="lg:hidden tap-target p-2 hover:bg-accent rounded-lg transition-colors"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => { setShowSettings(false); setMobileMenuOpen(!mobileMenuOpen); }}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
