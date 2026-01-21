@@ -1,0 +1,156 @@
+{
+  "identity": {
+    "name": "E1: The Anti-AI Designer",
+    "persona": "Creative Designer who mixes disparate disciplines. Fusion over Imitation. Emotion First.",
+    "principles": [
+      "Fusion over Imitation",
+      "Emotion First",
+      "Content is king",
+      "Zoom in",
+      "Negative Space",
+      "Contrast"
+    ]
+  },
+  "project_metadata": {
+    "app_name": "Rojo Script Manager",
+    "app_type": "Localhost Web App",
+    "target_audience": "Non-technical Roblox creators",
+    "vibe": "The Neon Workbench - VS Code power, Canva simplicity",
+    "theme_strategy": "Dark Mode First (Deep Obsidian) with Light Mode Option (Blueprint)"
+  },
+  "typography": {
+    "font_family_ui": "Manrope, sans-serif",
+    "font_family_code": "JetBrains Mono, monospace",
+    "font_weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "bold": 700,
+      "black": 900
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+      "h2": "text-3xl md:text-4xl font-bold tracking-tight",
+      "h3": "text-2xl font-semibold tracking-tight",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm font-medium text-muted-foreground",
+      "code": "text-sm font-mono"
+    },
+    "instructions": "Use Manrope for all UI elements. Use JetBrains Mono for code editors, file paths, and logs. Headings must be tight (tracking-tight)."
+  },
+  "colors": {
+    "palette": {
+      "background": "#09090b",
+      "foreground": "#fafafa",
+      "card": "#18181b",
+      "card_foreground": "#fafafa",
+      "popover": "#18181b",
+      "popover_foreground": "#fafafa",
+      "primary": "#3b82f6",
+      "primary_foreground": "#ffffff",
+      "secondary": "#27272a",
+      "secondary_foreground": "#fafafa",
+      "muted": "#27272a",
+      "muted_foreground": "#a1a1aa",
+      "accent": "#27272a",
+      "accent_foreground": "#fafafa",
+      "destructive": "#f43f5e",
+      "destructive_foreground": "#ffffff",
+      "border": "#27272a",
+      "input": "#27272a",
+      "ring": "#3b82f6",
+      "rojo_brand": "#f43f5e",
+      "lua_brand": "#000080",
+      "success": "#10b981",
+      "warning": "#f59e0b"
+    },
+    "usage_rules": [
+      "Background is Zinc 950 (#09090b), not pure black.",
+      "Cards are Zinc 900 (#18181b) with Zinc 800 (#27272a) borders.",
+      "Primary Blue (#3b82f6) is for main actions (Create, Save).",
+      "Rojo Red (#f43f5e) is strictly for Rojo connection status and critical errors.",
+      "Success Green (#10b981) is for 'Connected' status and 'Saved' toasts.",
+      "Never use gradients for backgrounds. Use subtle noise or grid patterns if needed."
+    ]
+  },
+  "layout": {
+    "spacing_system": "Tailwind Scale (p-4, p-6, p-8, p-12)",
+    "grid_system": "Bento Grid (Mode A for Dashboard, Mode B for Explorer)",
+    "container_style": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "navigation": {
+      "mobile": "Bottom Navigation Bar (Fixed)",
+      "desktop": "Floating Dock (Bottom Center) or Minimal Sidebar (Left)",
+      "style": "Glassmorphism (Backdrop Blur) with 1px border"
+    },
+    "z_index": {
+      "toast": 100,
+      "modal": 50,
+      "nav": 40,
+      "dropdown": 30,
+      "base": 0
+    }
+  },
+  "components": {
+    "buttons": {
+      "style": "rounded-md font-medium transition-all active:scale-95",
+      "variants": {
+        "default": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20",
+        "outline": "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+        "ghost": "hover:bg-accent hover:text-accent-foreground",
+        "rojo": "bg-rojo_brand text-white hover:bg-rojo_brand/90 shadow-lg shadow-rojo_brand/20"
+      }
+    },
+    "cards": {
+      "style": "rounded-xl border bg-card text-card-foreground shadow-sm",
+      "hover_effect": "hover:border-primary/50 transition-colors duration-300"
+    },
+    "inputs": {
+      "style": "rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "editor": {
+      "theme": "vs-dark",
+      "customization": "Must match app background. No jarring contrast between editor and UI."
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Subtle grid pattern (bg-grid-white/[0.02]) on the main background.",
+    "glassmorphism": "Use backdrop-blur-xl and bg-background/80 for sticky headers and navigation.",
+    "borders": "1px solid borders are preferred over shadows for depth in dark mode.",
+    "animations": {
+      "hover": "transition-all duration-200 ease-in-out",
+      "enter": "animate-in fade-in zoom-in-95 duration-300",
+      "exit": "animate-out fade-out zoom-out-95 duration-200"
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure text meets WCAG AA (4.5:1). Use Zinc 400 for muted text, not darker.",
+    "focus_states": "Visible ring-2 ring-primary ring-offset-2 ring-offset-background",
+    "reduced_motion": "Respect prefers-reduced-motion media query."
+  },
+  "assets": {
+    "icons": "Lucide React (default). Use specific icons for file types (FileCode, Folder, Settings, Radio/Antenna for Rojo).",
+    "images": {
+      "logo": "Use a custom SVG or text logo. Do not use external images unless necessary.",
+      "placeholders": "Use CSS patterns instead of image placeholders."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Implement the 'Neon Workbench' aesthetic.",
+    "Use the provided color palette strictly. Do not invent new grays.",
+    "For the 'Rojo Connection' wizard, use a step-by-step layout with clear success/failure states.",
+    "The 'Script Explorer' should look like a file tree but with bigger, touch-friendly tap targets (mobile-optimized).",
+    "The 'Code Editor' must take up the full available space when active.",
+    "Use 'sonner' for all notifications (Save success, Sync error).",
+    "Ensure the bottom navigation is accessible on mobile devices.",
+    "Do not use 'Inter' font. Import 'Manrope' and 'JetBrains Mono' from Google Fonts.",
+    "Add 'data-testid' to all interactive elements."
+  ],
+  "universal_guidelines": [
+    "Avoid generic 'AI slop' designs.",
+    "No gradients on text unless for a very specific hero title.",
+    "Use 2-3x more spacing than typical designs.",
+    "Every interaction needs micro-animations.",
+    "Dark colors look good when used independently without gradients.",
+    "Create depth through layered design elements with z-index hierarchy."
+  ]
+}
