@@ -9,7 +9,10 @@
 
 /* Header styles */
 .app-header {
-    @apply sticky top-0 z-30 glass border-b border-border;
+    @apply sticky top-0 z-30 border-b border-border;
+    background: hsl(var(--background) / 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 /* Main content area */
