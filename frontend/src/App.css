@@ -1,34 +1,235 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
+/* App-specific styles */
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
-}
-
-.App-header {
-    background-color: #0f0f10;
+/* Main app container */
+.app-container {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
 }
 
-.App-link {
-    color: #61dafb;
+/* Header styles */
+.app-header {
+    @apply sticky top-0 z-30 glass border-b border-border;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
+/* Main content area */
+.main-content {
+    @apply flex-1 flex flex-col;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0));
+}
+
+@media (min-width: 1024px) {
+    .main-content {
+        padding-bottom: 0;
     }
-    to {
-        transform: rotate(360deg);
-    }
+}
+
+/* Onboarding wizard */
+.wizard-step {
+    @apply animate-fade-in;
+}
+
+.wizard-step-indicator {
+    @apply w-3 h-3 rounded-full transition-all duration-300;
+}
+
+.wizard-step-indicator.active {
+    @apply bg-primary w-8;
+}
+
+.wizard-step-indicator.completed {
+    @apply bg-success;
+}
+
+.wizard-step-indicator.pending {
+    @apply bg-muted;
+}
+
+/* Connection status */
+.connection-status {
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium;
+}
+
+.connection-status.connected {
+    @apply bg-success/10 text-success border border-success/20;
+}
+
+.connection-status.warning {
+    @apply bg-warning/10 text-warning border border-warning/20;
+}
+
+.connection-status.disconnected {
+    @apply bg-destructive/10 text-destructive border border-destructive/20;
+}
+
+/* File tree */
+.file-tree {
+    @apply space-y-1;
+}
+
+.file-tree-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer;
+    @apply transition-all duration-200 ease-in-out;
+    @apply hover:bg-accent active:scale-[0.98];
+}
+
+.file-tree-item.selected {
+    @apply bg-primary/10 border border-primary/30;
+}
+
+.file-tree-folder {
+    @apply text-muted-foreground;
+}
+
+.file-tree-indent {
+    @apply pl-6;
+}
+
+/* Script type badges */
+.script-badge {
+    @apply px-2 py-0.5 rounded text-xs font-medium;
+}
+
+.script-badge.server {
+    @apply bg-blue-500/10 text-blue-400 border border-blue-500/20;
+}
+
+.script-badge.client {
+    @apply bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+}
+
+.script-badge.module {
+    @apply bg-purple-500/10 text-purple-400 border border-purple-500/20;
+}
+
+/* Editor area */
+.editor-wrapper {
+    @apply flex-1 flex flex-col h-full;
+}
+
+.editor-header {
+    @apply flex items-center justify-between px-4 py-3 border-b border-border;
+}
+
+.editor-tabs {
+    @apply flex items-center gap-1 overflow-x-auto;
+}
+
+.editor-tab {
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-md text-sm;
+    @apply transition-all duration-200;
+    @apply hover:bg-accent;
+}
+
+.editor-tab.active {
+    @apply bg-card border border-border;
+}
+
+/* Empty state */
+.empty-state {
+    @apply flex flex-col items-center justify-center text-center p-8;
+    @apply text-muted-foreground;
+}
+
+.empty-state-icon {
+    @apply w-16 h-16 mb-4 opacity-50;
+}
+
+/* Action buttons */
+.action-btn {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply px-4 py-2 rounded-lg font-medium;
+    @apply transition-all duration-200 ease-in-out;
+    @apply active:scale-95;
+}
+
+.action-btn-primary {
+    @apply bg-primary text-primary-foreground;
+    @apply hover:bg-primary/90;
+    @apply shadow-lg shadow-primary/20;
+}
+
+.action-btn-secondary {
+    @apply bg-secondary text-secondary-foreground;
+    @apply hover:bg-secondary/80;
+}
+
+.action-btn-ghost {
+    @apply hover:bg-accent;
+}
+
+.action-btn-destructive {
+    @apply bg-destructive text-destructive-foreground;
+    @apply hover:bg-destructive/90;
+}
+
+/* Mobile navigation */
+.mobile-nav {
+    @apply fixed bottom-0 left-0 right-0;
+    @apply flex items-center justify-around;
+    @apply glass border-t border-border;
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0));
+}
+
+.mobile-nav-item {
+    @apply flex flex-col items-center gap-1 px-4 py-2;
+    @apply text-muted-foreground transition-colors duration-200;
+}
+
+.mobile-nav-item.active {
+    @apply text-primary;
+}
+
+.mobile-nav-item:hover {
+    @apply text-foreground;
+}
+
+/* Desktop sidebar */
+.desktop-sidebar {
+    @apply hidden lg:flex flex-col;
+    @apply w-64 border-r border-border;
+    @apply bg-card/50;
+}
+
+/* Split view */
+.split-view {
+    @apply flex flex-1 overflow-hidden;
+}
+
+.split-panel {
+    @apply flex flex-col overflow-hidden;
+}
+
+/* Card hover effect */
+.card-hover {
+    @apply transition-all duration-300;
+    @apply hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5;
+}
+
+/* Input focus */
+.input-focus {
+    @apply transition-all duration-200;
+    @apply focus:border-primary focus:ring-2 focus:ring-primary/20;
+}
+
+/* Loading spinner */
+.spinner {
+    @apply animate-spin;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    @apply flex items-center gap-2 text-sm text-muted-foreground;
+}
+
+.breadcrumb-separator {
+    @apply text-muted;
+}
+
+.breadcrumb-item {
+    @apply hover:text-foreground transition-colors;
+}
+
+.breadcrumb-item.current {
+    @apply text-foreground font-medium;
 }
