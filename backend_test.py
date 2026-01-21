@@ -212,10 +212,9 @@ class RojoAPITester:
         return self.run_test(
             "Save Script", 
             "POST", 
-            "scripts/save", 
+            "scripts/save?path=TestScript.server.lua", 
             200,
-            data={"content": new_content},
-            params={"path": "TestScript.server.lua"}
+            data={"content": new_content}
         )
 
     def test_script_create(self):
