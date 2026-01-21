@@ -15,7 +15,7 @@ const DeleteConfirmModal = ({ open, onClose, onConfirm, scriptName }) => {
               Are you sure you want to delete <strong className="text-foreground">{scriptName}</strong>?
             </p>
             <p className="text-sm">
-              Don't worry — a backup will be saved automatically. You can find it in the 
+              Do not worry — a backup will be saved automatically. You can find it in the 
               <code className="mx-1 px-1 bg-secondary rounded">.rojo-manager-backups</code> 
               folder.
             </p>

@@ -1,15 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useMemo } from "react";
 
 // Simple Lua syntax highlighter for the textarea
 const CodeEditor = ({ value, onChange, language = "lua" }) => {
   const textareaRef = useRef(null);
   const lineNumbersRef = useRef(null);
-  const [lineCount, setLineCount] = useState(1);
-
-  useEffect(() => {
-    const lines = value.split("\n").length;
-    setLineCount(lines);
-  }, [value]);
+  
+  const lineCount = useMemo(() => value.split("\n").length, [value]);
 
   const handleScroll = () => {
     if (lineNumbersRef.current && textareaRef.current) {

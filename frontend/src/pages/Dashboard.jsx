@@ -204,24 +204,19 @@ const Dashboard = () => {
     );
   };
 
-  const ConnectionStatus = () => (
-    <div className={`connection-status ${
-      projectStatus.rojo_running ? "connected" : 
-      projectStatus.project_connected ? "warning" : "disconnected"
-    }`}>
-      {projectStatus.rojo_running ? (
-        <CheckCircle2 className="w-4 h-4" />
-      ) : projectStatus.project_connected ? (
-        <AlertCircle className="w-4 h-4" />
-      ) : (
-        <XCircle className="w-4 h-4" />
-      )}
-      <span className="hidden sm:inline">
-        {projectStatus.rojo_running ? "Syncing" : 
-         projectStatus.project_connected ? "Rojo not running" : "Disconnected"}
-      </span>
-    </div>
-  );
+  const connectionStatusClass = projectStatus.rojo_running 
+    ? "connected" 
+    : projectStatus.project_connected ? "warning" : "disconnected";
+  
+  const connectionStatusIcon = projectStatus.rojo_running 
+    ? <CheckCircle2 className="w-4 h-4" />
+    : projectStatus.project_connected 
+      ? <AlertCircle className="w-4 h-4" />
+      : <XCircle className="w-4 h-4" />;
+  
+  const connectionStatusText = projectStatus.rojo_running 
+    ? "Syncing" 
+    : projectStatus.project_connected ? "Rojo not running" : "Disconnected";
 
   return (
     <div className="flex flex-col h-screen">
@@ -242,7 +237,10 @@ const Dashboard = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <ConnectionStatus />
+          <div className={`connection-status ${connectionStatusClass}`}>
+            {connectionStatusIcon}
+            <span className="hidden sm:inline">{connectionStatusText}</span>
+          </div>
           <Button
             data-testid="refresh-btn"
             variant="ghost"

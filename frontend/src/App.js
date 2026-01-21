@@ -62,12 +62,33 @@ function App() {
   }, []);
 
   useEffect(() => {
-    checkProjectStatus();
+    // Initial check
+    const fetchStatus = async () => {
+      try {
+        const response = await api.get("/project/status");
+        setProjectStatus({
+          loading: false,
+          ...response.data,
+        });
+      } catch (error) {
+        console.error("Failed to check project status:", error);
+        setProjectStatus({
+          loading: false,
+          project_connected: false,
+          rojo_running: false,
+          project_name: null,
+          project_path: null,
+          status_message: "Unable to connect to the server",
+        });
+      }
+    };
+    
+    fetchStatus();
     
     // Poll status every 5 seconds
-    const interval = setInterval(checkProjectStatus, 5000);
+    const interval = setInterval(fetchStatus, 5000);
     return () => clearInterval(interval);
-  }, [checkProjectStatus]);
+  }, []);
 
   const connectProject = async (path) => {
     try {

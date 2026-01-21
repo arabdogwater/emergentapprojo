@@ -131,7 +131,7 @@ const SettingsPanel = ({ open, onClose, onDisconnect }) => {
                   <p>Rojo Script Manager v1.0</p>
                   <p className="mt-1">
                     A simple tool to edit Roblox game scripts through Rojo. 
-                    Everything runs locally on your computer.
+                    Everything runs locally on your device.
                   </p>
                 </div>
               </div>

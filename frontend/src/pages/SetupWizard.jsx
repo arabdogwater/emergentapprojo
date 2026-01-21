@@ -131,7 +131,7 @@ const SetupWizard = () => {
               />
             </div>
             <p className="text-xs text-muted-foreground">
-              This folder should contain a <code className="bg-secondary px-1 rounded">default.project.json</code> file
+              This folder should contain a default.project.json file
             </p>
           </div>
 
@@ -179,9 +179,9 @@ const SetupWizard = () => {
           </p>
           <ol className="text-sm text-muted-foreground space-y-2 list-decimal list-inside">
             <li>Install Rojo from <a href="https://rojo.space" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">rojo.space <ExternalLink className="w-3 h-3" /></a></li>
-            <li>Create a new project or use an existing one</li>
+            <li>Create a project or use an existing one</li>
             <li>Install the Rojo plugin in Roblox Studio</li>
-            <li>Come back here and enter your project path</li>
+            <li>Return here and enter your project path</li>
           </ol>
         </CardContent>
       </Card>

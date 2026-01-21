@@ -275,14 +275,9 @@ async def list_scripts():
     if not project_path.exists():
         raise HTTPException(status_code=404, detail="Project folder not found. It may have been moved or deleted.")
     
-    # Parse project.json to find source directories
-    project_data = parse_project_json(project_path)
-    
     # Common Rojo project structure - look for src folder
     src_path = project_path / 'src'
     if not src_path.exists():
-        # Try to find from project.json tree
-        tree = project_data.get('tree', {})
         # Default to project root if no src
         src_path = project_path
     

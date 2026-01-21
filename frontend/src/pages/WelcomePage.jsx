@@ -73,7 +73,7 @@ const WelcomePage = () => {
             Connect My Project
           </Button>
           <p className="text-sm text-muted-foreground">
-            You'll need a Rojo project to get started
+            You will need a Rojo project to get started
           </p>
         </div>
 
