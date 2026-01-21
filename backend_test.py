@@ -271,9 +271,8 @@ class RojoAPITester:
         return self.run_test(
             "Create Folder", 
             "POST", 
-            "folder/create", 
-            200,
-            params={"name": "TestFolder", "parent": ""}
+            "folder/create?name=TestFolder&parent=", 
+            200
         )
 
     def run_all_tests(self):
